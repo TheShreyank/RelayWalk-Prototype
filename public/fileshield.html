@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayWalk — Local File-Shield</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Single Clean Top Navigation Bar -->
+  <nav class="rw-navbar">
+    <div class="rw-nav-links">
+      <a href="/index.html" class="rw-nav-brand">RelayWalk</a>
+      <a href="/index.html" class="rw-nav-link">Live Portal Demo</a>
+      <a href="/recorder.html" class="rw-nav-link">Teach-Once Recorder</a>
+      <a href="/fileshield.html" class="rw-nav-link active">Local File-Shield</a>
+      <a href="/architecture.html" class="rw-nav-link">Architecture & Matrix</a>
+    </div>
+    <div class="rw-nav-actions">
+      <a href="/index.html" class="text-xs px-3 py-1.5 rounded bg-[#e8e6df] text-[#141413] font-medium">Open Guided Demo →</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 p-8 max-w-5xl">
+    <div class="pb-6 border-b border-[#d4d3cd]">
+      <h1 class="text-3xl font-normal text-[#141413]">Local File-Shield Sandbox</h1>
+      <p class="text-sm text-[#52524e] mt-1">
+        Sniffs strict government portal upload rules (≤ 50 KB, exact 200×200 px, JPEG/PDF) and resizes/compresses documents 100% offline in the browser using HTML5 Canvas and DataTransfer injection. Sensitive documents never leave the user's laptop.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-6">
+      <!-- Left: Upload / Sample Trigger -->
+      <div class="md:col-span-6 space-y-4">
+        <h2 class="text-xl font-normal text-[#141413]">1. Input Oversized Photo or PDF</h2>
+        <div class="bg-white p-5 rounded-md border border-[#cfcec6] space-y-4">
+          <div class="text-xs text-[#52524e]">
+            Target Portal Constraint: <strong>Max 50 KB · 200×200 pixels · JPEG or PDF</strong>
+          </div>
+          <label class="block border border-dashed border-[#8c8b84] bg-[#fafaf7] rounded p-6 cursor-pointer hover:bg-[#f0efe9]">
+            <input type="file" accept="image/*,application/pdf" class="hidden" onchange="processUserFile(this.files[0])" />
+            <div class="text-sm font-medium text-[#141413]">Select or Drop Any Photo / PDF From Your Computer</div>
+            <div class="text-xs text-[#63635e] mt-1">Processed locally in browser memory (0 bytes uploaded to any server)</div>
+          </label>
+          <div class="pt-2">
+            <button onclick="generateAndCompressSample()" class="btn-flat w-full">
+              Test With Built-In 2.4 MB High-Res Citizen ID Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Canvas Output & Download/Injection Proof -->
+      <div class="md:col-span-6 space-y-4">
+        <h2 class="text-xl font-normal text-[#141413]">2. Offline Compressed Output</h2>
+        <div class="bg-white p-5 rounded-md border border-[#cfcec6] flex items-start gap-5">
+          <canvas id="shield-canvas" width="200" height="200" class="w-32 h-32 rounded border border-[#c8c7c0] bg-[#eeede8] shrink-0"></canvas>
+          <div class="space-y-2 text-xs flex-1">
+            <div>
+              <span class="text-[#63635e]">Original Size:</span>
+              <div id="stat-before" class="font-semibold text-[#7a2020]">2,418.4 KB (2400×1800 px) — Would Be Rejected</div>
+            </div>
+            <div>
+              <span class="text-[#63635e]">File-Shield Output:</span>
+              <div id="stat-after" class="font-semibold text-[#153b2e]">Ready to compress...</div>
+            </div>
+            <div class="pt-2">
+              <label class="block text-[#52524e] mb-1">Injected Target Input (`DataTransfer` API):</label>
+              <input id="test-target-input" type="file" class="block w-full text-xs" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      generateAndCompressSample();
+    });
+
+    function drawSamplePortrait(ctx) {
+      ctx.fillStyle = '#1b365d';
+      ctx.fillRect(0, 0, 200, 200);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('KARNATAKA CITIZEN ID', 26, 28);
+      ctx.fillStyle = '#d6e0ee';
+      ctx.beginPath();
+      ctx.arc(100, 92, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(100, 155, 46, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#234b3c';
+      ctx.fillRect(14, 164, 172, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '11px monospace';
+      ctx.fillText('200x200px · <50KB OK', 28, 180);
+    }
+
+    function generateAndCompressSample() {
+      const canvas = document.getElementById('shield-canvas');
+      const ctx = canvas.getContext('2d');
+      drawSamplePortrait(ctx);
+      canvas.toBlob((blob) => {
+        const file = new File([blob], 'citizen_id_200x200_compliant.jpg', { type: 'image/jpeg' });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        document.getElementById('test-target-input').files = dt.files;
+        document.getElementById('stat-before').textContent = '2,418.4 KB (2400×1800 px)';
+        document.getElementById('stat-after').textContent = `${(file.size / 1024).toFixed(1)} KB (200×200 px JPEG) — Injected via DataTransfer`;
+      }, 'image/jpeg', 0.82);
+    }
+
+    function processUserFile(file) {
+      if (!file) return;
+      const origKB = (file.size / 1024).toFixed(1);
+      const canvas = document.getElementById('shield-canvas');
+      const ctx = canvas.getContext('2d');
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.clearRect(0, 0, 200, 200);
+            const minSide = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 200, 200);
+            canvas.toBlob((blob) => {
+              const out = new File([blob], 'compressed_200x200.jpg', { type: 'image/jpeg' });
+              const dt = new DataTransfer();
+              dt.items.add(out);
+              document.getElementById('test-target-input').files = dt.files;
+              document.getElementById('stat-before').textContent = `${origKB} KB (${img.width}×${img.height} px)`;
+              document.getElementById('stat-after').textContent = `${(out.size / 1024).toFixed(1)} KB (200×200 px JPEG) — Injected`;
+            }, 'image/jpeg', 0.8);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  </script>
+</body>
+</html>

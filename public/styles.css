@@ -1,0 +1,237 @@
+/* Global Typography & Clean Layout Styles for RelayWalk */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Redaction 35';
+  src: url('https://cdn.jsdelivr.net/gh/ursm/redaction@master/fonts/webfonts/Redaction_35-Regular.woff2') format('woff2'),
+       url('https://raw.githubusercontent.com/elanvital/redaction/main/fonts/webfonts/Redaction_35-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Redaction 35';
+  src: url('https://cdn.jsdelivr.net/gh/ursm/redaction@master/fonts/webfonts/Redaction_35-Bold.woff2') format('woff2'),
+       url('https://raw.githubusercontent.com/elanvital/redaction/main/fonts/webfonts/Redaction_35-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-body: 'Google Sans', 'Product Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Redaction 35', Georgia, 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: #f4f4f0;
+  color: #141413;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .heading-redaction {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+p, span, button, input, select, textarea, li, td, th, label, a {
+  font-family: var(--font-body);
+}
+
+/* Main Top Navigation Bar — Minimal, Flat, No Logos or Gradients */
+.rw-navbar {
+  height: 48px;
+  background-color: #141413;
+  color: #f4f4f0;
+  border-bottom: 1px solid #2a2a28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.rw-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rw-nav-brand {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: #ffffff;
+  text-decoration: none;
+  margin-right: 18px;
+  letter-spacing: -0.02em;
+}
+
+.rw-nav-link {
+  color: #a3a39e;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.rw-nav-link:hover {
+  color: #ffffff;
+  background-color: #242422;
+}
+
+.rw-nav-link.active {
+  color: #141413;
+  background-color: #e8e6df;
+  font-weight: 600;
+}
+
+.rw-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Real Dim-Over-Whole-Screen Cutout Spotlight */
+#rw-screen-cutout {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  border-radius: 8px;
+  /* Huge grayish-black shadow dims the entire rest of the screen while keeping the target crystal clear */
+  box-shadow: 0 0 0 9999px rgba(18, 19, 22, 0.76);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  transition: top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              left 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#rw-cutout-caption {
+  position: absolute;
+  top: -34px;
+  left: 0;
+  background: #141413;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  border: 1px solid #3f3f3c;
+}
+
+/* Adjustable Side Chat Box (RelayWalk Shadow DOM HUD) */
+#rw-chat-sidebar {
+  width: 340px;
+  min-width: 260px;
+  max-width: 560px;
+  background: #ffffff;
+  border-left: 1px solid #d4d3cd;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 48px);
+  position: sticky;
+  top: 48px;
+  z-index: 120;
+  user-select: none;
+}
+
+#rw-chat-resizer {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 130;
+}
+
+#rw-chat-resizer:hover,
+#rw-chat-resizer.resizing {
+  background: rgba(20, 20, 19, 0.18);
+}
+
+/* Scrollable Code Block Viewer (Horizontal & Vertical Scrollbars) */
+.rw-code-box {
+  background: #141413;
+  color: #e8e6df;
+  border: 1px solid #2a2a28;
+  border-radius: 6px;
+  max-height: 440px;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.rw-code-box pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre;
+  width: max-content;
+  min-width: 100%;
+}
+
+.rw-code-box::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.rw-code-box::-webkit-scrollbar-track {
+  background: #1e1e1c;
+  border-radius: 4px;
+}
+
+.rw-code-box::-webkit-scrollbar-thumb {
+  background: #575752;
+  border-radius: 4px;
+}
+
+.rw-code-box::-webkit-scrollbar-thumb:hover {
+  background: #787872;
+}
+
+/* Clean Flat Buttons & Inputs */
+.btn-flat {
+  background: #141413;
+  color: #ffffff;
+  border: 1px solid #141413;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-flat:hover {
+  opacity: 0.88;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #141413;
+  border: 1px solid #c8c7c0;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: #f4f4f0;
+}

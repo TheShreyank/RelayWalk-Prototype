@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayWalk — Live Demo Walkthrough</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Single Clean Top Navigation Bar (No Logo, No Gradients) -->
+  <nav class="rw-navbar">
+    <div class="rw-nav-links">
+      <a href="/index.html" class="rw-nav-brand">RelayWalk</a>
+      <a href="/index.html" class="rw-nav-link active">Live Portal Demo</a>
+      <a href="/recorder.html" class="rw-nav-link">Teach-Once Recorder</a>
+      <a href="/fileshield.html" class="rw-nav-link">Local File-Shield</a>
+      <a href="/architecture.html" class="rw-nav-link">Architecture & Matrix</a>
+    </div>
+
+    <div class="rw-nav-actions">
+      <button id="btn-live-record" onclick="toggleLivePortalRecording()" class="text-xs px-2.5 py-1.5 rounded bg-[#7a2020] text-white border border-[#942b2b] hover:opacity-90">
+        ● Record New Link
+      </button>
+      <button id="btn-toggle-dim" onclick="toggleSpotlightDim()" class="text-xs px-2.5 py-1.5 rounded bg-[#262624] text-[#e8e6df] border border-[#3a3a37] hover:bg-[#32322f]">
+        Spotlight Dim: ON
+      </button>
+      <button id="btn-toggle-redesign" onclick="togglePortalRedesign()" class="text-xs px-2.5 py-1.5 rounded bg-[#262624] text-[#e8e6df] border border-[#3a3a37] hover:bg-[#32322f]">
+        <span id="redesign-label">Simulate Portal Redesign</span>
+      </button>
+      <select id="voice-lang-select" onchange="changeVoiceLanguage(this.value)" class="text-xs px-2.5 py-1.5 rounded bg-[#1f1f1d] text-[#f4f4f0] border border-[#3a3a37] focus:outline-none">
+        <option value="en">Voice: English</option>
+        <option value="kn">Voice: ಕನ್ನಡ (Kannada)</option>
+        <option value="hi">Voice: हिन्दी (Hindi)</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- Main Layout: Left = Complicated Dummy Website | Right = Simple Adjustable RelayWalk Chat Box -->
+  <div class="flex-1 flex items-start relative">
+
+    <!-- LEFT: Complicated Dummy Government / Banking Portal Website -->
+    <main id="host-portal-container" class="flex-1 p-6 bg-[#eeede8] text-[#141413] min-h-[calc(100vh-48px)]">
+
+      <!-- Dummy Portal Top Banner -->
+      <div class="bg-[#1b365d] text-white p-5 rounded-md border border-[#122440] mb-5 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-[#b8c7dc]">Government of Karnataka · Citizen e-Services Portal</div>
+          <h1 class="text-2xl font-normal mt-1">SevaSindhu Integrated Scholarship, Pension & Rail Concession Portal</h1>
+          <p class="text-xs text-[#d6e0ee] mt-1">Form 14-B · Direct Benefit Transfer (DBT) & Biometric Photo Verification</p>
+        </div>
+        <div class="text-xs bg-[#122440] px-3.5 py-2.5 rounded border border-[#2c4c7e]">
+          <div>Helpline: 1800-425-9339</div>
+          <div class="mt-0.5 text-[#e2c07d]">Portal Layout: <span id="portal-version-badge">v1.0</span></div>
+        </div>
+      </div>
+
+      <!-- Redesigned Notice (Only shown when Simulate Portal Redesign is toggled) -->
+      <div id="redesign-alert-banner" class="hidden mb-5 p-3.5 rounded-md bg-[#e3ece8] text-[#153b2e] border border-[#9ab8ac] text-xs flex items-center justify-between">
+        <div>
+          <strong>Portal UI Redesign v2.4 Active:</strong> Primary action buttons moved to the bottom bar with new IDs and labels. RelayWalk's AWS Lambda + Gemini engine has relocated the spotlight via the Accessibility Tree.
+        </div>
+        <span class="px-2 py-0.5 rounded bg-[#153b2e] text-white text-[11px]">Self-Healed</span>
+      </div>
+
+      <!-- Complicated Multi-Column Portal Content (Left-aligned, realistic dense layout) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+
+        <!-- Left Column: Cluttered Circulars & Step 1 Action -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="bg-white p-4 rounded-md border border-[#cfcec6]">
+            <h2 class="text-base font-normal text-[#141413] mb-2">Department Circulars & Notices</h2>
+            <ul class="space-y-1.5 text-xs text-[#1b365d]">
+              <li id="link-circular-402a" role="button" aria-label="Circular 402/A: Old Age Pension Gazetted Rules" class="py-1 border-b border-[#ecebe4] cursor-pointer hover:underline">Circular 402/A: Old Age Pension Gazetted Rules</li>
+              <li id="link-annex-affidavit" role="button" aria-label="Download Annex-II Affidavit Format (PDF)" class="py-1 border-b border-[#ecebe4] cursor-pointer hover:underline">Download Annex-II Affidavit Format (PDF)</li>
+              <li id="link-npci-status" role="button" aria-label="Check Aadhaar NPCI Mapper Seeding Status" class="py-1 border-b border-[#ecebe4] cursor-pointer hover:underline">Check Aadhaar NPCI Mapper Seeding Status</li>
+              <li id="link-grievance-status" role="button" aria-label="Grievance Redressal Ticket Status" class="py-1 cursor-pointer hover:underline">Grievance Redressal Ticket Status</li>
+            </ul>
+
+            <!-- STEP 1 TARGET -->
+            <div class="mt-4 pt-3 border-t border-[#deddd6]" id="step1-container-original">
+              <p class="text-xs text-[#52524e] mb-2">New applicants must initiate Form 14-B here:</p>
+              <button
+                id="btn-new-application"
+                role="button"
+                aria-label="Apply for Senior / Student Concession Scheme"
+                data-intent="start-application"
+                onclick="handlePortalAction(1)"
+                class="w-full py-2.5 px-3.5 rounded bg-[#1b365d] hover:bg-[#142847] text-white font-medium text-xs text-left"
+              >
+                + Apply for Senior / Student Concession Scheme
+              </button>
+            </div>
+          </div>
+
+          <!-- Strict Portal Upload Rules Notice -->
+          <div class="bg-[#fdf8ec] border border-[#dec792] p-4 rounded-md text-xs text-[#4a3910]">
+            <h3 class="text-sm font-normal text-[#2e2308] mb-1">Mandatory Upload Specifications</h3>
+            <p class="text-xs leading-relaxed mb-2">
+              Applications are rejected if the uploaded photo or ID proof violates these rules:
+            </p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>Maximum File Size: <strong>50 KB</strong></li>
+              <li>Exact Dimensions: <strong>200 x 200 pixels</strong></li>
+              <li>Allowed Formats: <strong>JPEG (.jpg) or PDF (.pdf)</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Form Sections A, B, C -->
+        <div class="md:col-span-8 space-y-4">
+
+          <!-- Section A: Citizen Particulars (Step 2) -->
+          <div class="bg-white p-5 rounded-md border border-[#cfcec6]">
+            <h2 class="text-lg font-normal text-[#141413] mb-3">Section A: Citizen / Beneficiary Particulars</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block text-[#4a4a46] font-medium mb-1">Applicant Full Name</label>
+                <input id="input-citizen-name" type="text" value="Rameshwar Patil" class="w-full px-3 py-2 rounded border border-[#c4c3bb] bg-[#fafaf7] text-[#141413]" />
+              </div>
+              <div>
+                <label class="block text-[#4a4a46] font-medium mb-1">Aadhaar / Citizen ID Number</label>
+                <input id="input-citizen-aadhaar" type="text" value="7482-9104-5521" class="w-full px-3 py-2 rounded border border-[#c4c3bb] bg-[#fafaf7] text-[#141413]" />
+              </div>
+              <div>
+                <label class="block text-[#4a4a46] font-medium mb-1">Concession / Scholarship Scheme</label>
+                <select id="select-scheme" class="w-full px-3 py-2 rounded border border-[#c4c3bb] bg-[#fafaf7] text-[#141413]">
+                  <option>Senior Citizen South-Western Rail & Bus Pass (50% Rebate)</option>
+                  <option>Post-Matric Engineering Scholarship (SSP Karnataka)</option>
+                  <option>Sandhya Suraksha Healthcare Benefit</option>
+                </select>
+              </div>
+              <div class="flex items-end" id="step2-container-original">
+                <!-- STEP 2 TARGET -->
+                <button
+                  id="btn-verify-details"
+                  role="button"
+                  aria-label="Verify Citizen Details & Continue"
+                  data-intent="verify-citizen-details"
+                  onclick="handlePortalAction(2)"
+                  class="w-full py-2 px-4 rounded bg-[#234b3c] hover:bg-[#19382c] text-white font-medium text-xs text-left"
+                >
+                  Verify Citizen Details & Continue →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section B: Sensitive OTP & UPI PIN (Step 3 - Triggers Hard-Pause) -->
+          <div id="otp-security-section" role="region" aria-label="Aadhaar OTP & UPI Mandate Verification" class="bg-white p-5 rounded-md border border-[#d6b8b8]">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-lg font-normal text-[#141413]">Section B: Aadhaar OTP & UPI Mandate PIN</h2>
+              <span id="otp-blind-badge" class="text-[11px] px-2.5 py-0.5 rounded bg-[#f5e8e8] text-[#7a2020] border border-[#dfbaba] font-medium">
+                Privacy Hard-Pause Ready
+              </span>
+            </div>
+            <p class="text-xs text-[#52524e] mb-3">
+              RelayWalk automatically pauses DOM inspection and microphone capture while you enter your OTP or UPI PIN.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs items-end">
+              <div>
+                <label class="block text-[#4a4a46] font-medium mb-1">6-Digit Aadhaar OTP</label>
+                <input
+                  id="input-sensitive-otp"
+                  type="password"
+                  autocomplete="one-time-code"
+                  value="849201"
+                  onfocus="triggerPrivacyHardPause(true)"
+                  class="w-full px-3 py-2 rounded border border-[#c4c3bb] bg-[#fafaf7] text-[#141413]"
+                />
+              </div>
+              <div>
+                <label class="block text-[#4a4a46] font-medium mb-1">UPI Mandate PIN</label>
+                <input
+                  id="input-sensitive-upi"
+                  type="password"
+                  value="4912"
+                  onfocus="triggerPrivacyHardPause(true)"
+                  class="w-full px-3 py-2 rounded border border-[#c4c3bb] bg-[#fafaf7] text-[#141413]"
+                />
+              </div>
+              <div>
+                <!-- STEP 3 TARGET -->
+                <button
+                  id="btn-confirm-otp"
+                  role="button"
+                  aria-label="Confirm Secret OTP & Resume Guide"
+                  onclick="handlePortalAction(3)"
+                  class="w-full py-2 px-3.5 rounded bg-[#7a2020] hover:bg-[#5e1818] text-white font-medium text-xs text-left"
+                >
+                  Confirm OTP & Continue
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section C: Document Upload & Final Submit (Steps 4 & 5) -->
+          <div id="document-upload-zone" role="region" aria-label="Strict Portal Document Upload (Max 50KB, 200x200px JPEG or PDF)" class="bg-white p-5 rounded-md border border-[#cfcec6]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-lg font-normal text-[#141413]">Section C: Biometric Photo / ID Upload (≤ 50 KB, 200×200 px)</h2>
+              <span id="portal-upload-validation-badge" class="text-xs px-2.5 py-0.5 rounded bg-[#f4efe1] text-[#5c4715] border border-[#dec792]">
+                Awaiting Compliant File
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-7 bg-[#fafaf7] p-3.5 rounded border border-[#d4d3cd]">
+                <label class="block text-xs font-medium text-[#333330] mb-1.5">Portal File Input (`#portal-native-file-input`):</label>
+                <input
+                  id="portal-native-file-input"
+                  type="file"
+                  accept="image/jpeg,image/png,application/pdf"
+                  onchange="validateNativePortalFile(this)"
+                  class="block w-full text-xs text-[#333330]"
+                />
+                <div id="native-file-feedback" class="mt-2 text-xs text-[#52524e]">
+                  No file injected yet. Click "Auto-Compress & Inject 2.4MB Photo" to run Local File-Shield.
+                </div>
+              </div>
+
+              <div class="sm:col-span-5 flex flex-col gap-2.5">
+                <button
+                  id="btn-trigger-fileshield-demo"
+                  onclick="runLocalFileShieldSample()"
+                  class="w-full py-2 px-3 rounded bg-[#234b3c] hover:bg-[#19382c] text-white font-medium text-xs text-left"
+                >
+                  Auto-Compress & Inject 2.4MB Photo (24 KB)
+                </button>
+
+                <!-- STEP 5 TARGET -->
+                <button
+                  id="btn-final-submit"
+                  role="button"
+                  aria-label="Submit Final Application"
+                  data-intent="submit-final-application"
+                  onclick="handlePortalAction(5)"
+                  class="w-full py-2.5 px-3.5 rounded bg-[#141413] hover:bg-[#2b2b29] text-white font-medium text-xs text-left"
+                >
+                  Submit Final Application (Form 14-B)
+                </button>
+              </div>
+            </div>
+
+            <!-- Hidden offscreen canvas used for instant in-page local 200x200 compression -->
+            <canvas id="fileshield-canvas" width="200" height="200" class="hidden"></canvas>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Container where Redesigned Buttons move when "Simulate Portal Redesign" is active -->
+      <div id="redesigned-floating-bar" class="hidden mt-5 p-4 rounded-md bg-[#dce6e2] text-[#142e24] border border-[#9ab8ac] flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs">
+          <strong>Redesigned v2.4 Action Bar:</strong> The portal moved its action buttons here and changed their IDs & text labels.
+        </div>
+        <div id="redesigned-button-slot" class="flex flex-wrap items-center gap-2.5"></div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT: Simple Adjustable RelayWalk Shadow DOM Chat Box -->
+    <aside id="rw-chat-sidebar">
+      <!-- Drag Handle to resize the chat box width -->
+      <div id="rw-chat-resizer" title="Drag left or right to resize chat box"></div>
+
+      <!-- Chat Box Header -->
+      <div class="p-3.5 border-b border-[#e2e1dc] bg-[#fafaf7] flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-normal text-[#141413] m-0">RelayWalk Assistant</h2>
+          <div class="text-[11px] text-[#63635e]" id="hud-step-counter">Step 1 of 5 · Drag left edge to resize</div>
+        </div>
+        <button onclick="speakCurrentStep()" class="btn-outline text-xs py-1 px-2.5">
+          Replay Voice
+        </button>
+      </div>
+
+      <!-- Step Quick Bar -->
+      <div class="px-3.5 py-2 border-b border-[#ecebe6] bg-[#ffffff] flex items-center gap-1.5" id="step-progress-bar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Chat Message Stream -->
+      <div id="rw-chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-3 bg-[#ffffff] text-xs">
+        <!-- Step guidance and user Q&A messages appear here -->
+      </div>
+
+      <!-- Step Prev / Perform / Next Controls -->
+      <div class="px-3.5 py-2.5 border-t border-[#ecebe6] bg-[#fafaf7] flex items-center gap-2">
+        <button onclick="prevStep()" class="btn-outline flex-1 py-1.5 text-xs">← Prev</button>
+        <button id="btn-step-complete" onclick="executeCurrentStepForUser()" class="btn-flat flex-1 py-1.5 text-xs">Perform Step</button>
+        <button onclick="nextStep()" class="btn-outline flex-1 py-1.5 text-xs">Next →</button>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <div class="p-3 border-t border-[#e2e1dc] bg-[#ffffff]">
+        <div class="flex gap-1.5">
+          <input
+            id="qa-input-box"
+            type="text"
+            placeholder="Ask a question about this step..."
+            onkeydown="if(event.key==='Enter') askVoiceQuestion()"
+            class="flex-1 px-3 py-2 rounded border border-[#c8c7c0] bg-[#fafaf7] text-xs text-[#141413] focus:outline-none focus:border-[#141413]"
+          />
+          <button onclick="startSpeechRecognition()" id="btn-mic-listen" class="btn-outline px-2.5 py-2 text-xs" title="Voice input">
+            Mic
+          </button>
+          <button onclick="askVoiceQuestion()" class="btn-flat px-3 py-2 text-xs">
+            Send
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Full-Screen Grayish-Black Dim Overlay with Cutout Spotlight around the Next Target Element -->
+  <div id="rw-screen-cutout">
+    <div id="rw-cutout-caption">Step 1: Click to Start New Application</div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

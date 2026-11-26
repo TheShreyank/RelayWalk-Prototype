@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayWalk — Architecture & Competitive Matrix</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Single Clean Top Navigation Bar -->
+  <nav class="rw-navbar">
+    <div class="rw-nav-links">
+      <a href="/index.html" class="rw-nav-brand">RelayWalk</a>
+      <a href="/index.html" class="rw-nav-link">Live Portal Demo</a>
+      <a href="/recorder.html" class="rw-nav-link">Teach-Once Recorder</a>
+      <a href="/fileshield.html" class="rw-nav-link">Local File-Shield</a>
+      <a href="/architecture.html" class="rw-nav-link active">Architecture & Matrix</a>
+    </div>
+    <div class="rw-nav-actions">
+      <a href="/index.html" class="text-xs px-3 py-1.5 rounded bg-[#e8e6df] text-[#141413] font-medium">Open Guided Demo →</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 p-8 max-w-6xl space-y-8">
+    <div class="pb-5 border-b border-[#d4d3cd]">
+      <div class="text-xs uppercase tracking-wider text-[#52524e]">wHACKiest 2026 · Team WhackToTheFuture (19dd0180) · Track: Beyond The Browser</div>
+      <h1 class="text-3xl font-normal text-[#141413] mt-1">Process Flow, Tech Stack & Competitive Matrix</h1>
+    </div>
+
+    <!-- 3-Stage Process Flow -->
+    <section class="space-y-3">
+      <h2 class="text-2xl font-normal text-[#141413]">Process Flow (Input → Processing → Output)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white p-5 rounded-md border border-[#cfcec6]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52524e] mb-1">1. Input Stage</div>
+          <h3 class="text-lg font-normal text-[#141413] mb-2">Chrome MV3 + React + Shadow DOM</h3>
+          <p class="text-xs text-[#333330] leading-relaxed">
+            Captures privacy-scrubbed click intents, portal file-upload rules, and live voice queries via ElevenLabs Scribe v3 Live, sending requests to Amazon API Gateway and AWS Cognito.
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-md border border-[#cfcec6]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52524e] mb-1">2. Processing Stage</div>
+          <h3 class="text-lg font-normal text-[#141413] mb-2">AWS Lambda + Gemini + Local File-Shield</h3>
+          <p class="text-xs text-[#333330] leading-relaxed">
+            Amazon DynamoDB stores walkthrough graphs and portal upload rules while S3 and CloudFront serve regional voice audio. If a button moves, AWS Lambda and Gemini self-heal the target location against the live Accessibility Tree, and HTML5 Canvas with pdf-lib compresses files locally in the browser.
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-md border border-[#cfcec6]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52524e] mb-1">3. Output Stage</div>
+          <h3 class="text-lg font-normal text-[#141413] mb-2">Dimmed Cutout Spotlight + DataTransfer</h3>
+          <p class="text-xs text-[#333330] leading-relaxed">
+            The extension dims the screen and spotlights the verified target element, plays ElevenLabs regional voice guidance (Kannada, Hindi, English), hard-pauses on password or OTP fields, and injects the locally sized file via the DataTransfer API.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competitive Comparison Table -->
+    <section class="space-y-3">
+      <h2 class="text-2xl font-normal text-[#141413]">Competitive Comparison</h2>
+      <div class="bg-white rounded-md border border-[#cfcec6] overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#cfcec6] bg-[#fafaf7] text-[#141413]">
+              <th class="p-3.5 font-semibold">Feature</th>
+              <th class="p-3.5 font-semibold bg-[#e3ece8] text-[#153b2e]">RelayWalk (Ours)</th>
+              <th class="p-3.5 font-semibold">Scribe / Tango</th>
+              <th class="p-3.5 font-semibold">Lida</th>
+              <th class="p-3.5 font-semibold">Screen Vision</th>
+              <th class="p-3.5 font-semibold">Auto Compress</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#e6e5de] text-[#333330]">
+            <tr>
+              <td class="p-3.5 font-medium text-[#141413]">Live In-Tab Spotlight</td>
+              <td class="p-3.5 bg-[#f2f7f5] font-semibold text-[#153b2e]">Yes (Chrome MV3)</td>
+              <td class="p-3.5">Static screenshots</td>
+              <td class="p-3.5">Paid desktop app</td>
+              <td class="p-3.5">Screen-share step guide</td>
+              <td class="p-3.5">No</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-medium text-[#141413]">DOM Self-Healing</td>
+              <td class="p-3.5 bg-[#f2f7f5] font-semibold text-[#153b2e]">Yes (AWS + Gemini)</td>
+              <td class="p-3.5">Breaks on redesign</td>
+              <td class="p-3.5">Guesses blindly</td>
+              <td class="p-3.5">Pixel/VLM screen polling</td>
+              <td class="p-3.5">No</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-medium text-[#141413]">Cloned Regional Voice + Q&A</td>
+              <td class="p-3.5 bg-[#f2f7f5] font-semibold text-[#153b2e]">Yes (ElevenLabs)</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">Generic voice</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">No</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-medium text-[#141413]">OTP / Password Hard-Pause</td>
+              <td class="p-3.5 bg-[#f2f7f5] font-semibold text-[#153b2e]">Yes (Auto-blind)</td>
+              <td class="p-3.5">Manual blur</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">N/A</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-medium text-[#141413]">Auto Local File-Shield</td>
+              <td class="p-3.5 bg-[#f2f7f5] font-semibold text-[#153b2e]">Yes (Auto-reads rules)</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">No</td>
+              <td class="p-3.5">Manual KB only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

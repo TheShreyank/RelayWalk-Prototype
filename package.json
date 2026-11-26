@@ -1,0 +1,20 @@
+{
+  "name": "relaywalk-prototype",
+  "version": "1.0.0",
+  "description": "RelayWalk - Teach-once, self-healing, regional voice-guided web walkthrough & local File-Shield (wHACKiest 2026 - Team WhackToTheFuture)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "relaywalk",
+    "chrome-extension",
+    "manifest-v3",
+    "gemini",
+    "elevenlabs",
+    "dom-self-healing",
+    "file-shield"
+  ],
+  "author": "WhackToTheFuture (Shreyank Patil, Vasireddy Mahadev)"
+}

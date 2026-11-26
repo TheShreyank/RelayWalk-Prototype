@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RelayWalk Chrome MV3</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      background: #0b0f19;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 15px;
+      color: #f97316;
+    }
+    .badge {
+      background: rgba(249, 115, 22, 0.15);
+      color: #fdba74;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    button {
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-record { background: #e11d48; color: white; }
+    .btn-play { background: #f97316; color: white; }
+    .btn-secondary { background: #1e293b; color: #e2e8f0; }
+    .status-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">RelayWalk MV3</span>
+    <span class="badge">Shadow DOM + Gemini</span>
+  </div>
+  <button id="btn-start-rec" class="btn-record">● Start Teach-Once Recording</button>
+  <button id="btn-stop-rec" class="btn-secondary">■ Stop & Scrub PII</button>
+  <button id="btn-play" class="btn-play">▶ Replay Spotlight + Voice Guide</button>
+  <button id="btn-next" class="btn-secondary">Next Step →</button>
+  <button id="btn-open-portal" class="btn-secondary">🌐 Open Interactive Sandbox (localhost:3000)</button>
+  <div id="status" class="status-box">Ready · PII Scrubber & File-Shield Active</div>
+  <script src="popup.js"></script>
+</body>
+</html>
