@@ -273,14 +273,51 @@ function speakCurrentStep() {
   speakText(textToSpeak, currentLang);
 }
 
+let currentAudioPlayer = null;
+
 function speakText(text, lang) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
+  if (!text) return;
   const cleanText = text.replace(/\(Step.*?\)/g, '').trim();
-  const utterance = new SpeechSynthesisUtterance(cleanText);
-  utterance.lang = lang === 'kn' ? 'kn-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN';
-  utterance.rate = 0.98;
-  window.speechSynthesis.speak(utterance);
+
+  // Stop any currently playing audio or OS speech
+  if (currentAudioPlayer) {
+    currentAudioPlayer.pause();
+    currentAudioPlayer.currentTime = 0;
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  // Split long sentences into chunks under 180 chars so /api/tts streams smoothly
+  const chunks = cleanText.match(/.{1,180}(\s|$)/g) || [cleanText];
+  let chunkIdx = 0;
+
+  function playNextChunk() {
+    if (chunkIdx >= chunks.length) return;
+    const chunk = chunks[chunkIdx++].trim();
+    if (!chunk) {
+      playNextChunk();
+      return;
+    }
+    const audioUrl = `/api/tts?lang=${encodeURIComponent(lang || 'en')}&text=${encodeURIComponent(chunk)}`;
+    const audio = new Audio(audioUrl);
+    currentAudioPlayer = audio;
+    audio.onended = () => playNextChunk();
+    audio.onerror = () => {
+      // Fallback to OS speechSynthesis only if offline
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = lang === 'kn' ? 'kn-IN' : lang === 'hi' ? 'hi-IN' : 'en-IN';
+        utterance.rate = 0.98;
+        window.speechSynthesis.speak(utterance);
+      }
+    };
+    audio.play().catch(() => {
+      // Browser autoplay policy blocked before first user click; will play on next click
+    });
+  }
+
+  playNextChunk();
 }
 
 // Step Controls

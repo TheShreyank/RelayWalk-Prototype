@@ -179,6 +179,41 @@ const server = http.createServer(async (req, res) => {
 
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
 
+  // API 0: In-Tab HTML5 Audio TTS Stream Proxy (/api/tts?lang=en&text=...)
+  // Streams real audio/mpeg into an HTML5 <audio> element inside the Chrome tab so Google Meet "Share Tab Audio" captures it 100%!
+  if (parsedUrl.pathname === '/api/tts' && req.method === 'GET') {
+    const rawText = (parsedUrl.searchParams.get('text') || 'Click the highlighted element.').slice(0, 200);
+    const langParam = parsedUrl.searchParams.get('lang') || 'en';
+    const tl = langParam === 'kn' ? 'kn' : langParam === 'hi' ? 'hi' : 'en-IN';
+    const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(rawText)}`;
+
+    https
+      .get(
+        ttsUrl,
+        {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+          }
+        },
+        (ttsRes) => {
+          if (ttsRes.statusCode !== 200) {
+            res.writeHead(502, { 'Content-Type': 'application/json' });
+            return res.end(JSON.stringify({ error: 'TTS upstream status ' + ttsRes.statusCode }));
+          }
+          res.writeHead(200, {
+            'Content-Type': 'audio/mpeg',
+            'Cache-Control': 'public, max-age=3600'
+          });
+          ttsRes.pipe(res);
+        }
+      )
+      .on('error', (err) => {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      });
+    return;
+  }
+
   // API 1: Fetch or save walkthroughs (Simulated Amazon API Gateway + DynamoDB)
   if (parsedUrl.pathname === '/api/walkthroughs' && req.method === 'GET') {
     const id = parsedUrl.searchParams.get('id') || 'rw-9821';
